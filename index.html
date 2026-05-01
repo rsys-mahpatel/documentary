@@ -1,35 +1,67 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Blog</title>
+    <title>Guess Number Game</title>
     <style>
         body {
             font-family: Arial;
-            max-width: 800px;
-            margin: auto;
-            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
         }
-        h1 {
-            color: #333;
+        .number {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 20px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
         }
-        .post {
-            margin-bottom: 30px;
+        .number:hover {
+            background: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
-<h1>My Blog 🚀</h1>
+<h1>🎯 Guess the Number (1–10)</h1>
+<p>Pick one number and try your luck!</p>
 
-<div class="post">
-    <h2>My First Blog</h2>
-    <p>This is my first blog post. I will share gaming and fitness content here.</p>
-</div>
+<div id="numbers"></div>
 
-<div class="post">
-    <h2>Second Post</h2>
-    <p>More content coming soon...</p>
-</div>
+<div id="result"></div>
+
+<script>
+    const container = document.getElementById("numbers");
+    const result = document.getElementById("result");
+
+    // Create numbers 1 to 10
+    for (let i = 1; i <= 10; i++) {
+        let btn = document.createElement("div");
+        btn.className = "number";
+        btn.innerText = i;
+
+        btn.onclick = function () {
+            let userChoice = i;
+            let randomNumber = Math.floor(Math.random() * 10) + 1;
+
+            if (userChoice === randomNumber) {
+                result.innerText = "🎉 You Won! Correct number was " + randomNumber;
+                result.style.color = "green";
+            } else {
+                result.innerText = "😢 You Lost! Correct number was " + randomNumber;
+                result.style.color = "red";
+            }
+        };
+
+        container.appendChild(btn);
+    }
+</script>
 
 </body>
 </html>
